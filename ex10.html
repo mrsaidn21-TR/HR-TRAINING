@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دراسة حالة — فشل نظام تقييم الأداء</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #a32d2d; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 0.95rem; font-weight: 500; color: #a32d2d; margin-bottom: 0.75rem; }
+.card h3 { font-size: 0.9rem; font-weight: 500; color: #1a1a1a; margin-bottom: 0.75rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem; }
+.q-num { background: #eeedfe; color: #3c3489; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 85px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #7f77dd; }
+input[type=text] { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+.btn { background: #a32d2d; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; display: inline-block; }
+.btn:hover { opacity: 0.85; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.5rem; }
+.feedback ul { padding-right: 1.5rem; }
+.feedback li { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; }
+.note { background: #faeeda; border-right: 3px solid #ef9f27; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #633806; line-height: 1.7; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+th { background: #f5f4f0; padding: 0.55rem 0.75rem; text-align: right; font-weight: 500; font-size: 0.82rem; border-bottom: 0.5px solid #d3d1c7; }
+td { padding: 0.55rem 0.75rem; border-bottom: 0.5px solid #f1efe8; }
+td input[type=text] { margin-top: 0; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">دراسة حالة — تمرين 10</span></nav>
+<div class="hero"><div class="hero-inner">
+  <span class="badge">دراسة حالة — تمرين 10</span>
+  <h1>دراسة حالة — فشل نظام تقييم الأداء</h1>
+</div></div>
+<div class="content">
+
+<div class="card">
+  <h2>📋 الحالة</h2>
+  <p style="font-size:0.9rem;line-height:1.8;margin-bottom:0.75rem">في إحدى الجهات الحكومية تم تطبيق نظام جديد لتقييم الأداء. كان الهدف:</p>
+  <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+    <span style="background:#eaf3de;color:#27500a;padding:4px 12px;border-radius:20px;font-size:0.83rem">1. تحسين الإنتاجية</span>
+    <span style="background:#eaf3de;color:#27500a;padding:4px 12px;border-radius:20px;font-size:0.83rem">2. تحفيز الموظفين</span>
+    <span style="background:#eaf3de;color:#27500a;padding:4px 12px;border-radius:20px;font-size:0.83rem">3. مكافأة الأداء المتميز</span>
+  </div>
+  <p style="font-size:0.88rem;font-weight:500;color:#a32d2d;margin-bottom:0.5rem">لكن بعد سنة حدثت مشاكل كثيرة:</p>
+  <ul style="padding-right:1.5rem">
+    <li style="font-size:0.87rem;line-height:1.9">معظم الموظفين حصلوا على تقييم "ممتاز"</li>
+    <li style="font-size:0.87rem;line-height:1.9">لم تتحسن الإنتاجية</li>
+    <li style="font-size:0.87zm;line-height:1.9">شكاوى من عدم العدالة</li>
+    <li style="font-size:0.87rem;line-height:1.9">توتر بين الموظفين والمديرين</li>
+    <li style="font-size:0.87rem;line-height:1.9">ضعف الثقة في النظام</li>
+  </ul>
+  <p style="font-size:0.85rem;color:#5f5e5a;margin-top:0.75rem;line-height:1.8"><strong>المشاكل التي رُصدت:</strong> مؤشرات الأداء غير واضحة — المديرون يمنحون تقييمات عالية لتجنب المشاكل — عدم وجود متابعة خلال السنة — ربط التقييم بالمكافآت فقط — عدم تدريب المديرين على التقييم.</p>
+</div>
+<div class="card">
+  <h3>تحليلك للحالة</h3>
+  <div class="q-label"><span class="q-num">1</span>ما الخطأ الأكبر في تصميم النظام؟</div>
+  <textarea id="q1" placeholder="حدّد الخطأ الجذري وليس مجرد أعراضه..."></textarea>
+  <div class="q-label"><span class="q-num">2</span>ما الخطأ في تصميم مؤشرات KPIs؟</div>
+  <textarea id="q2" placeholder="لماذا فشلت المؤشرات في قياس الأداء الحقيقي؟"></textarea>
+  <div class="q-label"><span class="q-num">3</span>ماذا كان يجب أن تفعل الإدارة قبل تطبيق النظام؟</div>
+  <textarea id="q3" placeholder="الخطوات التحضيرية الصحيحة..."></textarea>
+  <div class="q-label"><span class="q-num">4</span>كيف يمكن إصلاح النظام؟ (خطة عمل)</div>
+  <textarea id="q4" placeholder="اقترح خطوات محددة لإعادة بناء النظام..."></textarea>
+  <button class="btn" onclick="if(check('q1'))showFeedback('feedback')">مراجعة التحليل</button>
+</div>
+<div class="feedback" id="feedback">
+  <h3>✅ التحليل النموذجي</h3>
+  <p><strong>الخطأ الجذري:</strong> تصميم النظام للمكافأة لا للتطوير — فأصبح المديرون يمنحون درجات عالية لتجنب التوتر.</p>
+  <p><strong>خطأ KPIs:</strong> المؤشرات كانت غامضة وغير قابلة للقياس الموضوعي، مما أتاح التلاعب.</p>
+  <p><strong>ما كان يجب فعله:</strong> تدريب المديرين على التقييم الموضوعي، تحديد معايير واضحة، ومتابعة الأداء طوال العام لا في نهايته فقط.</p>
+  <p><strong>خطة الإصلاح:</strong> (1) إعادة تصميم المؤشرات بمعايير SMART (2) فصل التقييم التطويري عن القرارات المالية (3) تدريب 100% من المديرين (4) نظام متابعة ربع سنوي.</p>
+</div>
+
+</div>
+<script>
+function showFeedback(id) {
+  var el = document.getElementById(id || 'feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+function check(id) {
+  var el = document.getElementById(id);
+  if(!el || !el.value.trim()) { alert('الرجاء كتابة إجابتك أولاً'); return false; }
+  return true;
+}
+</script>
+</body>
+</html>

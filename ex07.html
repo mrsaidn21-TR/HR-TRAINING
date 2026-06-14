@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحليل وظيفة موظف خدمة المستفيدين</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #185fa5; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height:1.6; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 0.95rem; font-weight: 500; color: #185fa5; margin-bottom: 0.75rem; }
+.card h3 { font-size: 0.9rem; font-weight: 500; color: #1a1a1a; margin-bottom: 0.75rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem; }
+.q-num { background: #eeedfe; color: #3c3489; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 85px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #185fa5; }
+input[type=text],input[type=number],select { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+input:focus,select:focus { outline: none; border-color: #185fa5; }
+.btn { background: #185fa5; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; display: inline-block; }
+.btn:hover { opacity: 0.85; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.5rem; }
+.feedback ul { padding-right: 1.5rem; }
+.feedback li { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; }
+.note { background: #faeeda; border-right: 3px solid #ef9f27; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #633806; line-height: 1.7; margin-bottom: 1rem; }
+.result-area { background: #f5f4f0; border-radius: 8px; padding: 1rem; margin-top: 1rem; display: none; }
+.result-area h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; color: #1a1a1a; }
+.big-num { font-size: 2rem; font-weight: 500; color: #185fa5; }
+.label-sm { font-size: 0.78rem; color: #5f5e5a; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.metric { background: #eeedfe; border-radius: 8px; padding: 0.75rem 1rem; text-align: center; }
+.metric-val { font-size: 1.4rem; font-weight: 500; color: #3c3489; }
+.metric-lbl { font-size: 0.78rem; color: #534ab7; margin-top: 2px; }
+@media(max-width:600px){ .grid2{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">تمرين عملي — تمرين 7</span></nav>
+<div class="hero"><div class="hero-inner">
+  <span class="badge">تمرين عملي — تمرين 7</span>
+  <h1>تحليل وظيفة موظف خدمة المستفيدين</h1>
+</div></div>
+<div class="content">
+
+<div class="card">
+  <h2>📋 الوظيفة</h2>
+  <p style="font-size:0.9rem;line-height:1.8">المسمى الوظيفي: <strong>موظف خدمة مستفيدين (جهة حكومية)</strong></p>
+  <p style="font-size:0.85rem;color:#5f5e5a;margin-top:0.5rem">هدف التمرين: بناء وصف وظيفي متكامل يشمل المهام والمسؤوليات والكفاءات والمؤشرات</p>
+</div>
+<div class="card">
+  <h3>أجب على الأسئلة الستة</h3>
+  <div class="q-label"><span class="q-num">1</span>لماذا وُجدت هذه الوظيفة؟ (الغرض الاستراتيجي)</div>
+  <textarea id="q1" placeholder="ما القيمة التي تضيفها هذه الوظيفة للمنظمة والمستفيدين؟"></textarea>
+  <div class="q-label"><span class="q-num">2</span>ما المهام المُسندة لهذه الوظيفة؟ (3 مهام فعلية)</div>
+  <textarea id="q2" placeholder="1. استقبال طلبات المستفيدين وتوجيههم...&#10;2. ...&#10;3. ..."></textarea>
+  <div class="q-label"><span class="q-num">3</span>ما النتائج التي يُحاسَب عليها الموظف؟ (3 مسؤوليات)</div>
+  <textarea id="q3" placeholder="1. نسبة رضا المستفيدين...&#10;2. ...&#10;3. ..."></textarea>
+  <div class="q-label"><span class="q-num">4</span>ما الذي يجب أن يعرفه أو يُجيده؟ (3 مهارات)</div>
+  <textarea id="q4" placeholder="1. مهارات التواصل الفعّال...&#10;2. ...&#10;3. ..."></textarea>
+  <div class="q-label"><span class="q-num">5</span>كيف يجب أن يتصرف أثناء أداء العمل؟ (3 سلوكيات)</div>
+  <textarea id="q5" placeholder="1. الصبر والتحلي بالهدوء مع المستفيدين...&#10;2. ...&#10;3. ..."></textarea>
+  <div class="q-label"><span class="q-num">6</span>كيف نقيس أداء هذه الوظيفة؟ (مؤشران)</div>
+  <textarea id="q6" placeholder="المؤشر 1: معدل رضا المستفيدين — الهدف 85%&#10;المؤشر 2: متوسط وقت معالجة المعاملة — الهدف أقل من 10 دقائق"></textarea>
+  <button class="btn" onclick="if(check('q1')&&check('q2'))showFeedback('feedback')">مراجعة الإجابات</button>
+</div>
+<div class="feedback" id="feedback">
+  <h3>✅ نموذج إجابة مقترح</h3>
+  <p><strong>الغرض:</strong> تقديم خدمات حكومية بكفاءة وتعزيز ثقة المواطن بمؤسسات الدولة.</p>
+  <p><strong>المهام:</strong> استقبال الطلبات، التحقق من المستندات، متابعة المعاملات، حل الشكاوى.</p>
+  <p><strong>المسؤوليات:</strong> رضا المستفيدين، دقة البيانات، الالتزام بوقت المعالجة.</p>
+  <p><strong>المهارات:</strong> التواصل، نظام الحاسوب، فهم اللوائح والأنظمة.</p>
+  <p><strong>السلوكيات:</strong> الصبر، الاحترافية، التعاطف، الأمانة.</p>
+  <p><strong>المؤشرات:</strong> نسبة رضا (≥85%)، وقت المعالجة (≤10 دقائق)، نسبة أخطاء البيانات (≤2%).</p>
+</div>
+
+</div>
+<script>
+function showFeedback(id) {
+  var el = document.getElementById(id || 'feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+function check(id) {
+  var el = document.getElementById(id);
+  if(!el || !el.value.trim()) { alert('الرجاء كتابة إجابتك أولاً'); return false; }
+  return true;
+}
+</script>
+</body>
+</html>

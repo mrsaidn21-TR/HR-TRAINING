@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم جاهزية المؤسسة لنظام LMS</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #534ab7; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 0.95rem; font-weight: 500; color: #534ab7; margin-bottom: 0.75rem; }
+.card h3 { font-size: 0.9rem; font-weight: 500; color: #1a1a1a; margin-bottom: 0.75rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem; }
+.q-num { background: #eeedfe; color: #3c3489; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 75px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #7f77dd; }
+input[type=text], input[type=number] { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+input:focus { outline: none; border-color: #7f77dd; }
+.btn { background: #534ab7; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; display: inline-block; }
+.btn:hover { opacity: 0.85; }
+.calc-btn { background: #534ab7; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.5rem; font-size: 0.88rem; cursor: pointer; font-family: inherit; margin-top: 0.75rem; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.5rem; }
+.feedback ul { padding-right: 1.5rem; }
+.feedback li { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.3rem; }
+.note { background: #faeeda; border-right: 3px solid #ef9f27; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #633806; line-height: 1.7; margin-bottom: 1rem; }
+.data-row { display: flex; gap: 1rem; align-items: center; background: #f5f4f0; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 0.5rem; font-size: 0.87rem; }
+.data-num { font-weight: 500; color: #534ab7; min-width: 24px; }
+.result-box { display: none; background: #f5f4f0; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.result-box h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 1rem; }
+.opt { border: 0.5px solid #d3d1c7; background: #fff; border-radius: 8px; padding: 0.45rem 1rem; cursor: pointer; font-family: inherit; font-size: 0.84rem; color: #1a1a1a; transition: all 0.12s; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.metric { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.75rem; text-align: center; }
+.metric-val { font-size: 1.5rem; font-weight: 500; color: #534ab7; }
+.metric-lbl { font-size: 0.75rem; color: #5f5e5a; margin-top: 2px; }
+.verdict { border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.7; font-weight: 500; }
+.verdict-good { background: #e1f5ee; color: #0f6e56; }
+.verdict-warn { background: #faeeda; color: #633806; }
+.verdict-bad { background: #faece7; color: #712b13; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">تمرين عملي — تمرين 17</span></nav>
+<div class="hero"><div class="hero-inner">
+  <span class="badge">تمرين عملي — تمرين 17</span>
+  <h1>تقييم جاهزية المؤسسة لنظام LMS</h1>
+</div></div>
+<div class="content">
+
+<div class="note">📌 <strong>LMS (Learning Management System):</strong> منصة رقمية تُتيح إنشاء المحتوى التدريبي وتسليمه وتتبع تقدم المتدربين وقياس نتائجهم.</div>
+<div class="card">
+  <h2>📋 أسئلة تقييم الجاهزية</h2>
+  <p style="font-size:0.87rem;color:#5f5e5a;margin-bottom:1rem">أجب على الأسئلة الستة لتحديد مستوى جاهزية مؤسستك</p>
+
+  <div class="q-label" style="margin-top:0"><span class="q-num">1</span>ما عدد الموظفين الذين يحتاجون تدريباً سنوياً؟</div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+    <button onclick="score(this,'q1',1,'أقل من 50')" class="opt">أقل من 50</button>
+    <button onclick="score(this,'q1',2,'50-200')" class="opt">50-200</button>
+    <button onclick="score(this,'q1',3,'200-500')" class="opt">200-500</button>
+    <button onclick="score(this,'q1',4,'أكثر من 500')" class="opt">أكثر من 500</button>
+  </div>
+
+  <div class="q-label"><span class="q-num">2</span>هل يعملون في مواقع متعددة؟</div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+    <button onclick="score(this,'q2',1,'موقع واحد')" class="opt">موقع واحد</button>
+    <button onclick="score(this,'q2',3,'موقعان أو ثلاثة')" class="opt">2-3 مواقع</button>
+    <button onclick="score(this,'q2',4,'مواقع متعددة ومتفرقة')" class="opt">مواقع متعددة</button>
+  </div>
+
+  <div class="q-label"><span class="q-num">3</span>ما أنواع المحتوى الأكثر استخداماً؟</div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+    <button onclick="score(this,'q3',1,'ورش حضورية فقط')" class="opt">ورش حضورية</button>
+    <button onclick="score(this,'q3',2,'فيديو ومواد مكتوبة')" class="opt">فيديو ومكتوب</button>
+    <button onclick="score(this,'q3',3,'محتوى تفاعلي')" class="opt">محتوى تفاعلي</button>
+    <button onclick="score(this,'q3',4,'مزيج هجين متكامل')" class="opt">مزيج هجين</button>
+  </div>
+
+  <div class="q-label"><span class="q-num">4</span>ما الميزانية المتاحة للترخيص سنوياً؟</div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+    <button onclick="score(this,'q4',1,'غير محدد / لا ميزانية')" class="opt">لا ميزانية</button>
+    <button onclick="score(this,'q4',2,'أقل من 50 ألف ريال')" class="opt">أقل من 50 ألف</button>
+    <button onclick="score(this,'q4',3,'50-200 ألف ريال')" class="opt">50-200 ألف</button>
+    <button onclick="score(this,'q4',4,'أكثر من 200 ألف')" class="opt">أكثر من 200 ألف</button>
+  </div>
+
+  <div class="q-label"><span class="q-num">5</span>ما نظام HR المستخدم حالياً؟</div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.5rem">
+    <button onclick="score(this,'q5',1,'لا يوجد / يدوي')" class="opt">لا يوجد</button>
+    <button onclick="score(this,'q5',2,'إكسل وأدوات بسيطة')" class="opt">إكسل فقط</button>
+    <button onclick="score(this,'q5',3,'نظام محلي بسيط')" class="opt">نظام محلي</button>
+    <button onclick="score(this,'q5',4,'ERP أو SAP SuccessFactors')" class="opt">ERP متكامل</button>
+  </div>
+
+  <div class="q-label"><span class="q-num">6</span>مستوى البنية التحتية التقنية</div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem">
+    <button onclick="score(this,'q6',1,'إنترنت ضعيف / غير موثوق')" class="opt">إنترنت ضعيف</button>
+    <button onclick="score(this,'q6',2,'إنترنت أساسي')" class="opt">إنترنت أساسي</button>
+    <button onclick="score(this,'q6',3,'إنترنت جيد لمعظم الموظفين')" class="opt">إنترنت جيد</button>
+    <button onclick="score(this,'q6',4,'بنية تقنية متكاملة')" class="opt">بنية متكاملة</button>
+  </div>
+
+  <button class="btn" onclick="calcReadiness()">احسب درجة الجاهزية</button>
+</div>
+
+<div class="result-box" id="resultBox">
+  <h3>نتيجة تقييم الجاهزية</h3>
+  <div class="metrics">
+    <div class="metric"><div class="metric-val" id="scoreVal">-</div><div class="metric-lbl">من 24 درجة</div></div>
+    <div class="metric"><div class="metric-val" id="pctVal">-</div><div class="metric-lbl">نسبة الجاهزية</div></div>
+  </div>
+  <div id="recommendation" class="verdict" style="display:none"></div>
+  <div id="lmsRec" style="display:none;margin-top:1rem;background:#eeedfe;border-radius:8px;padding:1rem;font-size:0.87rem;color:#3c3489;line-height:1.7"></div>
+</div>
+
+<div class="card">
+  <h3>التحليل النهائي</h3>
+  <div class="q-label" style="margin-top:0"><span class="q-num">7</span>بناءً على نتيجتك، ما خطوات الاستعداد لتبني LMS؟</div>
+  <textarea id="plan" placeholder="اكتب خطة عمل مختصرة..."></textarea>
+  <button class="btn" onclick="if(check('plan'))showFeedback('feedback')">إنهاء التمرين</button>
+</div>
+
+<div class="feedback" id="feedback">
+  <h3>✅ أنظمة LMS الشائعة وتوصيات الاختيار</h3>
+  <ul>
+    <li><strong>Moodle:</strong> مجاني ومفتوح — مناسب للجهات ذات الميزانية المحدودة والكفاءات التقنية الداخلية</li>
+    <li><strong>Cornerstone:</strong> متكامل وقوي — مناسب للمؤسسات الكبيرة (500+ موظف) التي تريد ربطه بنظام الأداء</li>
+    <li><strong>SAP SuccessFactors:</strong> الأقوى للمؤسسات التي تستخدم SAP بالفعل — تكامل مثالي مع HR</li>
+  </ul>
+  <p style="margin-top:0.75rem"><strong>قاعدة الاختيار الذهبية:</strong> لا تشتري النظام الأقوى — اشترِ النظام الذي سيُستخدم فعلاً ويتناسب مع نضج مؤسستك الرقمي.</p>
+</div>
+
+</div>
+<script>
+function showFeedback(id) {
+  var el = document.getElementById(id || 'feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+function check(id) {
+  var el = document.getElementById(id);
+  if(!el || !el.value.trim()) { alert('الرجاء كتابة إجابتك أولاً'); return false; }
+  return true;
+}
+
+var scores = {q1:0,q2:0,q3:0,q4:0,q5:0,q6:0};
+var labels = {};
+function score(el, q, val, label) {
+  el.parentElement.querySelectorAll('.opt').forEach(b=>{b.style.background='#fff';b.style.color='#1a1a1a';b.style.borderColor='#d3d1c7';});
+  el.style.background='#534ab7'; el.style.color='#fff'; el.style.borderColor='#534ab7';
+  scores[q]=val; labels[q]=label;
+}
+function calcReadiness() {
+  var total=Object.values(scores).reduce((a,b)=>a+b,0);
+  if(total===0){alert('الرجاء الإجابة على الأسئلة');return;}
+  var pct=Math.round((total/24)*100);
+  document.getElementById('scoreVal').textContent=total;
+  document.getElementById('pctVal').textContent=pct+'%';
+  var rec=document.getElementById('recommendation');
+  var lms=document.getElementById('lmsRec');
+  rec.style.display='block'; lms.style.display='block';
+  if(pct>=75){
+    rec.className='verdict verdict-good';
+    rec.textContent='مستوى الجاهزية عالٍ — مؤسستك جاهزة لتبني LMS متكامل. ابدأ بتقييم الأنظمة التجارية.';
+    lms.textContent='التوصية: Cornerstone أو SAP SuccessFactors أو منصة سعودية متخصصة. ابدأ بـ RFP (طلب عروض) من 3 موردين.';
+  } else if(pct>=50){
+    rec.className='verdict verdict-warn';
+    rec.textContent='مستوى الجاهزية متوسط — يلزم تجهيز البنية التحتية والسياسات قبل الاستثمار في نظام كامل.';
+    lms.textContent='التوصية: ابدأ بـ Moodle (مجاني) للتجربة، أو حلول السحابة البسيطة مثل TalentLMS. بعد 6-12 شهراً قيّم الترقية.';
+  } else {
+    rec.className='verdict verdict-bad';
+    rec.textContent='مستوى الجاهزية منخفض — تحتاج مؤسستك إلى تأسيس البنية التحتية والكفاءات أولاً قبل الاستثمار في LMS.';
+    lms.textContent='التوصية: ابدأ بتحسين البنية التحتية وبناء ثقافة التعلم الرقمي. الاستثمار في LMS الآن سيكون مكلفاً دون عائد.';
+  }
+  document.getElementById('resultBox').style.display='block';
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth'});
+}
+
+</script>
+</body>
+</html>

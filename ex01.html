@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نقاط القوة والضعف الشخصية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #534ab7; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 700px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.7; }
+.content { max-width: 700px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.section { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.section h2 { font-size: 0.95rem; font-weight: 500; margin-bottom: 1rem; color: #534ab7; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.col-header { font-size: 0.82rem; font-weight: 500; margin-bottom: 0.5rem; }
+.strength .col-header { color: #0f6e56; }
+.weakness .col-header { color: #993c1d; }
+.input-item { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.num { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 500; flex-shrink: 0; }
+.strength .num { background: #e1f5ee; color: #085041; }
+.weakness .num { background: #faece7; color: #993c1d; }
+input[type=text] { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; }
+input:focus { outline: none; border-color: #7f77dd; }
+.btn { background: #534ab7; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; transition: background 0.15s; margin-top: 1rem; }
+.btn:hover { background: #3c3489; }
+.note { background: #faeeda; border-right: 3px solid #ef9f27; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #633806; line-height: 1.7; }
+.tips { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.tips h3 { color: #085041; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.75rem; }
+.tips p { font-size: 0.87rem; color: #0f6e56; line-height: 1.8; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">← الرئيسية</a>
+  <span>/</span>
+  <span style="color:#b4b2a9">تمرين 1 — عصف ذهني</span>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">سؤال عصف ذهني — تمرين 1</span>
+    <h1>نقاط القوة والضعف الشخصية</h1>
+    <p>الوعي الذاتي هو أساس التطوير المهني. الإداري الذي يعرف نقاط قوته يوظّفها، ومن يعرف نقاط ضعفه يعمل على تحسينها.</p>
+  </div>
+</div>
+<div class="content">
+  <div class="note" style="margin-bottom:1rem">💡 <strong>هدف التمرين:</strong> تطوير الوعي الذاتي كمهارة أساسية في إدارة الموارد البشرية. كن صريحاً مع نفسك — لا توجد إجابات خاطئة.</div>
+
+  <div class="section">
+    <h2>اكتب نقاطك الست</h2>
+    <div class="row">
+      <div class="strength">
+        <div class="col-header">✅ نقاط القوة (3 نقاط)</div>
+        <div class="input-item"><span class="num">1</span><input type="text" id="s1" placeholder="مثال: مهارة التواصل مع الآخرين"></div>
+        <div class="input-item"><span class="num">2</span><input type="text" id="s2" placeholder="مثال: القدرة على التحليل والتفكير"></div>
+        <div class="input-item"><span class="num">3</span><input type="text" id="s3" placeholder="مثال: الالتزام بالمواعيد"></div>
+      </div>
+      <div class="weakness">
+        <div class="col-header">⚠️ نقاط الضعف (3 نقاط)</div>
+        <div class="input-item"><span class="num">1</span><input type="text" id="w1" placeholder="مثال: صعوبة في التفويض"></div>
+        <div class="input-item"><span class="num">2</span><input type="text" id="w2" placeholder="مثال: تأجيل المهام الصعبة"></div>
+        <div class="input-item"><span class="num">3</span><input type="text" id="w3" placeholder="مثال: ضعف في العرض والتقديم"></div>
+      </div>
+    </div>
+    <div style="margin-top:1rem">
+      <div style="font-size:0.85rem;color:#5f5e5a;margin-bottom:0.5rem">تفكير إضافي: كيف يمكنك توظيف نقاط قوتك لتخفيف تأثير نقاط ضعفك؟</div>
+      <textarea id="reflection" placeholder="اكتب تفكيرك هنا..." style="border:0.5px solid #d3d1c7;border-radius:8px;padding:0.75rem;width:100%;font-family:inherit;font-size:0.88rem;resize:vertical;min-height:80px;"></textarea>
+    </div>
+    <button class="btn" onclick="submit()">إنهاء التمرين</button>
+  </div>
+
+  <div class="tips" id="tips">
+    <h3>🎯 نقاط للتأمل بعد التمرين</h3>
+    <p>• <strong>نقاط القوة</strong> ليست فقط ما تُجيده، بل ما يمنحك طاقة وتميزاً عند ممارسته.</p>
+    <p>• <strong>نقاط الضعف</strong> ليست عيوباً دائمة — كثيرها قابل للتطوير بالتدريب والممارسة.</p>
+    <p>• في إدارة الموارد البشرية: الإداري الناجح يبني فريقاً يُكمل نقاط ضعفه ويُعزز نقاط قوته.</p>
+    <p>• انظر للنقاط التي كتبتها: هل هي نقاط حقيقية أم صورة تريد تقديمها للآخرين؟ الفرق مهم.</p>
+  </div>
+</div>
+<script>
+function submit() {
+  const s1=document.getElementById('s1').value.trim();
+  const w1=document.getElementById('w1').value.trim();
+  if(!s1 || !w1) { alert('الرجاء تعبئة نقطة قوة ونقطة ضعف على الأقل'); return; }
+  document.getElementById('tips').style.display='block';
+  document.getElementById('tips').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

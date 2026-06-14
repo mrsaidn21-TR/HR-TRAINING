@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحليل الفجوة — شركة التقنية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #3b6d11; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.section { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.section h2 { font-size: 0.95rem; font-weight: 500; color: #3b6d11; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { background: #f1efe8; padding: 0.6rem 0.75rem; text-align: right; font-weight: 500; font-size: 0.82rem; color: #444; border-bottom: 0.5px solid #d3d1c7; }
+td { padding: 0.6rem 0.75rem; border-bottom: 0.5px solid #f1efe8; }
+.gap-pos { color: #a32d2d; font-weight: 500; }
+.gap-zero { color: #3b6d11; font-weight: 500; }
+.gap-neg { color: #185fa5; font-weight: 500; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 80px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #639922; }
+.btn { background: #3b6d11; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+.q-num { background: #eaf3de; color: #27500a; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+.q-item { margin-bottom: 1.2rem; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.8; margin-bottom: 0.5rem; }
+.decision-box { border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; font-size: 0.87rem; }
+.decision-hire { background: #faece7; border-right: 3px solid #d85a30; color: #712b13; }
+.decision-train { background: #faeeda; border-right: 3px solid #ef9f27; color: #633806; }
+.decision-ok { background: #eaf3de; border-right: 3px solid #97c459; color: #27500a; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">تمرين 4 — تحليل الفجوة</span></nav>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">تمرين عملي — تمرين 4</span>
+    <h1>تحليل الفجوة — شركة التقنية</h1>
+    <p>حلّل فجوة الموارد البشرية وحدّد القرارات المناسبة لكل وظيفة</p>
+  </div>
+</div>
+<div class="content">
+  <div class="section">
+    <h2>📊 بيانات التحليل</h2>
+    <p style="font-size:0.88rem;color:#5f5e5a;margin-bottom:1rem">شركة تقنية تخطط لإطلاق تطبيق جديد خلال 6 أشهر</p>
+    <table>
+      <tr><th>الوظيفة</th><th>الطلب (المطلوب)</th><th>العرض (المتوفر)</th><th>الفجوة</th></tr>
+      <tr>
+        <td>مطوري تطبيقات</td>
+        <td>5</td>
+        <td>8 مبرمجين تقليديين</td>
+        <td><span class="gap-neg">فائض ظاهري</span></td>
+      </tr>
+      <tr>
+        <td>مختصي تجربة مستخدم (UX)</td>
+        <td>2</td>
+        <td>0</td>
+        <td><span class="gap-pos">نقص 2</span></td>
+      </tr>
+      <tr>
+        <td>مدير مشروع تقني</td>
+        <td>1</td>
+        <td>1 مدير غير تقني</td>
+        <td><span class="gap-neg">تطابق عددي / فجوة مهارية</span></td>
+      </tr>
+    </table>
+    <div style="margin-top:1rem;font-size:0.82rem;color:#5f5e5a;background:#f5f4f0;padding:0.75rem;border-radius:8px;">
+      💡 <strong>ملاحظة:</strong> الفجوة ليست فقط رقمية — المبرمجون التقليديون قد لا يمتلكون مهارات تطوير التطبيقات الحديثة. والمدير الحالي ليس تقنياً.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>حلّل وقرّر</h2>
+    <div class="q-item">
+      <div class="q-label"><span class="q-num">1</span> ما نتيجة تحليل الفجوة لكل وظيفة؟</div>
+      <textarea id="q1" placeholder="حدّد الفجوة الحقيقية (نوع ومقدار) لكل من: مطوري التطبيقات، مختصي UX، مدير المشروع..."></textarea>
+    </div>
+    <div class="q-item">
+      <div class="q-label"><span class="q-num">2</span> ما القرارات التي توصي باتخاذها لكل وظيفة؟</div>
+      <textarea id="q2" placeholder="توظيف خارجي؟ إعادة تأهيل (reskilling)؟ تدريب؟ شراكة خارجية؟ لكل وظيفة قرار مختلف..."></textarea>
+    </div>
+    <div class="q-item">
+      <div class="q-label"><span class="q-num">3</span> ما الأولوية الزمنية لهذه القرارات في ظل الجدول 6 أشهر؟</div>
+      <textarea id="q3" placeholder="ما الذي يجب حله في الشهر الأول؟ وما يمكن تأجيله؟"></textarea>
+    </div>
+    <button class="btn" onclick="showFeedback()">مراجعة التحليل</button>
+  </div>
+
+  <div class="feedback" id="feedback">
+    <h3>✅ التحليل النموذجي</h3>
+    <div class="decision-train"><strong>مطوري التطبيقات:</strong> الفجوة مهارية لا عددية. القرار: تدريب المبرمجين التقليديين على تطوير التطبيقات (reskilling) — أسرع وأوفر من التوظيف الخارجي.</div>
+    <div class="decision-hire"><strong>مختصو UX:</strong> فجوة حقيقية — لا وجود داخلي. القرار: توظيف خارجي عاجل أو التعاقد مع مستشار خارجي كحل سريع.</div>
+    <div class="decision-train"><strong>مدير المشروع:</strong> الفجوة نوعية. القرار: تطوير المدير الحالي بتدريب تقني، أو تعيين مساعد تقني له.</div>
+    <p><strong>الأولوية الزمنية:</strong> UX (عاجل، شهر 1) ← تدريب المطورين (شهر 2-3) ← تطوير مدير المشروع (موازٍ).</p>
+  </div>
+</div>
+<script>
+function showFeedback() {
+  const q1=document.getElementById('q1').value.trim();
+  if(!q1){alert('الرجاء كتابة تحليلك أولاً');return;}
+  const el=document.getElementById('feedback');
+  el.style.display='block';
+  el.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>

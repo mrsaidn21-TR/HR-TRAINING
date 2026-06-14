@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحليل العرض والطلب — البطالة الداخلية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #534ab7; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 700px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.7; }
+.content { max-width: 700px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.scenario { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.scenario h2 { font-size: 0.95rem; font-weight: 500; color: #534ab7; margin-bottom: 0.75rem; }
+.section { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.section h2 { font-size: 0.95rem; font-weight: 500; color: #1a1a1a; margin-bottom: 1rem; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 90px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #7f77dd; }
+.btn { background: #534ab7; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; }
+.btn:hover { opacity: 0.85; }
+.opt-btn { border: 0.5px solid #d3d1c7; background: #fff; border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; font-family: inherit; font-size: 0.85rem; }
+.opt-btn.selected { background: #534ab7; color: #fff; border-color: #534ab7; }
+.rate-btn { border: 0.5px solid #d3d1c7; background: #fff; border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; font-family: inherit; font-size: 0.82rem; }
+.rate-btn.selected { background: #534ab7; color: #fff; border-color: #534ab7; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.8; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">← الرئيسية</a>
+  <span>/</span>
+  <span style="color:#b4b2a9">عصف ذهني — تمرين 3</span>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">عصف ذهني — تمرين 3</span>
+    <h1>تحليل العرض والطلب — البطالة الداخلية</h1>
+    <p>هل يمكن أن تعاني مؤسسة من بطالة داخلية ونقص حاد في الكفاءات في آن واحد؟</p>
+  </div>
+</div>
+
+<div class="content">
+  <div class="scenario">
+    <h2>💭 السؤال المحوري</h2>
+    <p style="font-size:1rem;line-height:1.8;font-weight:500;color:#2c2c2a">"هل يمكن أن تعاني مؤسسة من بطالة داخلية وفي نفس الوقت نقص حاد في الكفاءات؟ كيف ذلك؟"</p>
+  </div>
+  <div class="section">
+    <h2>تعريف المصطلحات أولاً</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+      <div style="background:#eeedfe;border-radius:8px;padding:1rem">
+        <div style="font-size:0.82rem;font-weight:500;color:#3c3489;margin-bottom:0.4rem">البطالة الداخلية</div>
+        <div style="font-size:0.85rem;color:#534ab7;line-height:1.7">وجود موظفين لا يؤدون عملاً حقيقياً أو ذوو إنتاجية منخفضة جداً</div>
+      </div>
+      <div style="background:#faece7;border-radius:8px;padding:1rem">
+        <div style="font-size:0.82rem;font-weight:500;color:#712b13;margin-bottom:0.4rem">نقص الكفاءات</div>
+        <div style="font-size:0.85rem;color:#993c1d;line-height:1.7">غياب المهارات المطلوبة لتنفيذ مهام بعينها رغم وجود عدد كافٍ من الموظفين</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:0.85rem;font-weight:500;color:#2c2c2a;display:block;margin-bottom:0.4rem">1. هل تعتقد أن هذا الوضع ممكن؟</label>
+      <div style="display:flex;gap:0.75rem;margin-bottom:1rem">
+        <button onclick="selectOpt(this,'نعم')" class="opt-btn">نعم، ممكن</button>
+        <button onclick="selectOpt(this,'لا')" class="opt-btn">لا، متناقض</button>
+        <button onclick="selectOpt(this,'يعتمد')" class="opt-btn">يعتمد على السياق</button>
+      </div>
+      <div id="optExplain" style="display:none;font-size:0.85rem;color:#0f6e56;background:#e1f5ee;padding:0.75rem;border-radius:8px;line-height:1.7"></div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:0.85rem;font-weight:500;color:#2c2c2a;display:block;margin-bottom:0.4rem">2. اشرح بمثال واقعي كيف يحدث ذلك</label>
+      <textarea id="q2" placeholder="مثال: في إحدى الوزارات يوجد 50 موظف إداري فائض، لكن لا يوجد مبرمج واحد لتطوير نظام رقمي جديد..."></textarea>
+    </div>
+    <div>
+      <label style="font-size:0.85rem;font-weight:500;color:#2c2c2a;display:block;margin-bottom:0.4rem">3. ما الحل الذي تقترحه كمدير موارد بشرية؟</label>
+      <textarea id="q3" placeholder="اكتب حلاً عملياً..."></textarea>
+    </div>
+    <button class="btn" onclick="showFeedback()">إظهار التحليل</button>
+  </div>
+  <div class="feedback" id="feedback">
+    <h3>✅ نعم — هذا الوضع ممكن وشائع!</h3>
+    <p>يحدث ذلك عندما تكون <strong>الأعداد كافية</strong> لكن <strong>المهارات غير متطابقة</strong> مع الاحتياجات الفعلية.</p>
+    <p><strong>مثال كلاسيكي:</strong> مؤسسة تمر بتحول رقمي — لديها 200 موظف تقليدي، لكنها تفتقر لمطورين وخبراء بيانات.</p>
+    <p><strong>الحل:</strong> إعادة التأهيل والتدريب (Reskilling)، أو التوظيف الموجّه مع تسوية الفائض، أو إعادة تصميم الهياكل الوظيفية.</p>
+    <p>هذا ما يُميّز تحليل العرض والطلب في الموارد البشرية — ليس مجرد الأعداد، بل <strong>نوعية الكفاءات</strong>.</p>
+  </div>
+</div>
+
+<script>
+function selectOpt(el, val) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  const ex = document.getElementById('optExplain');
+  if(ex) {
+    ex.style.display='block';
+    if(val==='نعم') ex.textContent='اختيار جيد! هذا الوضع شائع في المؤسسات التي تمر بتحولات سريعة. اشرح كيف يحدث ذلك...';
+    else if(val==='لا') ex.textContent='فكّر مرة أخرى — الأعداد والكفاءات مفهومان مختلفان. مؤسسة بـ 200 موظف قد تفتقر لمبرمج واحد.';
+    else ex.textContent='دقيق! يعتمد على طبيعة المؤسسة ومرحلة تطورها. اشرح السياق الذي تقصده...';
+  }
+}
+function rate(el, n) {
+  document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function showFeedback() {
+  const el = document.getElementById('feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+</script>
+</body>
+</html>

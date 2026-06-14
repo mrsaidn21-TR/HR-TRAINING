@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ربط التخطيط الوظيفي بالتدريب والتطوير</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #534ab7; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 0.95rem; font-weight: 500; color: #534ab7; margin-bottom: 0.75rem; }
+.card h3 { font-size: 0.9rem; font-weight: 500; color: #1a1a1a; margin-bottom: 0.75rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem; }
+.q-num { background: #eeedfe; color: #3c3489; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 85px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #7f77dd; }
+input[type=text], input[type=number] { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+input:focus { outline: none; border-color: #7f77dd; }
+.btn { background: #534ab7; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; display: inline-block; }
+.btn:hover { opacity: 0.85; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.5rem; }
+.feedback ul { padding-right: 1.5rem; }
+.feedback li { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.25rem; }
+.note { background: #faeeda; border-right: 3px solid #ef9f27; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #633806; line-height: 1.7; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+th { background: #f5f4f0; padding: 0.55rem 0.75rem; text-align: right; font-weight: 500; font-size: 0.82rem; border-bottom: 0.5px solid #d3d1c7; color: #444; }
+td { padding: 0.55rem 0.75rem; border-bottom: 0.5px solid #f1efe8; vertical-align: top; }
+td input[type=text] { margin-top: 0; }
+.result-box { display: none; background: #eeedfe; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.result-box h3 { color: #3c3489; font-weight: 500; margin-bottom: 0.75rem; }
+.big-num { font-size: 2.2rem; font-weight: 500; color: #534ab7; }
+.metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.metric { background: #fff; border-radius: 8px; padding: 0.75rem; text-align: center; border: 0.5px solid #d3d1c7; }
+.metric-val { font-size: 1.5rem; font-weight: 500; color: #534ab7; }
+.metric-lbl { font-size: 0.75rem; color: #5f5e5a; margin-top: 3px; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">عصف ذهني — تمرين 13</span></nav>
+<div class="hero"><div class="hero-inner">
+  <span class="badge">عصف ذهني — تمرين 13</span>
+  <h1>ربط التخطيط الوظيفي بالتدريب والتطوير</h1>
+</div></div>
+<div class="content">
+
+<div class="card">
+  <h2>💭 إحصائية مثيرة</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+    <div style="background:#eeedfe;border-radius:12px;padding:1.25rem;text-align:center">
+      <div style="font-size:2.5rem;font-weight:500;color:#534ab7">76%</div>
+      <div style="font-size:0.82rem;color:#3c3489;margin-top:4px">من الموظفين يبقون أطول في المؤسسات التي تستثمر في تطويرهم</div>
+    </div>
+    <div style="background:#e1f5ee;border-radius:12px;padding:1.25rem;text-align:center">
+      <div style="font-size:2.5rem;font-weight:500;color:#0f6e56">3×</div>
+      <div style="font-size:0.82rem;color:#085041;margin-top:4px">أسرع في سد الفجوات حين يُربط التخطيط الوظيفي بالتدريب</div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>تساؤلات العصف الذهني</h3>
+  <div class="q-label" style="margin-top:0"><span class="q-num">1</span>لماذا يبقى الموظف الذي يُطوَّر أطول في المؤسسة؟ اذكر 3 أسباب</div>
+  <textarea id="q1" placeholder="1. يشعر أن المؤسسة تستثمر فيه...&#10;2. ...&#10;3. ..."></textarea>
+  <div class="q-label"><span class="q-num">2</span>ما الفرق بين التدريب العشوائي والتدريب المرتبط بالمسار الوظيفي؟</div>
+  <textarea id="q2" placeholder="التدريب العشوائي: ...&#10;التدريب المرتبط بالمسار: ..."></textarea>
+  <div class="q-label"><span class="q-num">3</span>في مؤسستك أو مؤسسة تعرفها: هل التدريب مرتبط بالمسار الوظيفي أم منفصل عنه؟ وما النتيجة؟</div>
+  <textarea id="q3" placeholder="صف الواقع واقترح التحسين..."></textarea>
+  <div class="q-label"><span class="q-num">4</span>اقترح 3 آليات عملية لربط التخطيط الوظيفي بالتدريب في جهة حكومية</div>
+  <textarea id="q4" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+  <button class="btn" onclick="if(check('q1'))showFeedback('feedback')">إظهار التحليل</button>
+</div>
+<div class="feedback" id="feedback">
+  <h3>✅ إجابات مرجعية</h3>
+  <p><strong>لماذا يبقى الموظف المُطوَّر؟</strong> يشعر بالقيمة والانتماء، يرى مستقبله مع المؤسسة، ومكلفته المهارية ترتفع فيصعب المنافسة عليه.</p>
+  <p><strong>الفرق الجوهري:</strong> التدريب المرتبط بالمسار يُجيب على سؤال "لماذا أتدرب؟" — الموظف يعرف أن هذا التدريب يُقرّبه من الترقية التالية.</p>
+  <p><strong>آليات الربط الفعّال:</strong></p>
+  <ul>
+    <li>تحديد متطلبات التدريب لكل مرحلة في المسار الوظيفي</li>
+    <li>جعل إتمام برامج بعينها شرطاً للترقي</li>
+    <li>ربط خطة التطوير الفردي (IDP) بمحادثة المسار الوظيفي السنوية</li>
+  </ul>
+</div>
+
+</div>
+<script>
+function showFeedback(id) {
+  var el = document.getElementById(id || 'feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+function check(id) {
+  var el = document.getElementById(id);
+  if(!el || !el.value.trim()) { alert('الرجاء كتابة إجابتك أولاً'); return false; }
+  return true;
+}
+</script>
+</body>
+</html>

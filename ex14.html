@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحليل الاحتياجات التدريبية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #185fa5; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 0.95rem; font-weight: 500; color: #185fa5; margin-bottom: 0.75rem; }
+.card h3 { font-size: 0.9rem; font-weight: 500; color: #1a1a1a; margin-bottom: 0.75rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem; }
+.q-num { background: #eeedfe; color: #3c3489; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 80px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #7f77dd; }
+input[type=text], input[type=number] { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+input:focus { outline: none; border-color: #7f77dd; }
+.btn { background: #185fa5; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; display: inline-block; }
+.btn:hover { opacity: 0.85; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.5rem; }
+.feedback ul { padding-right: 1.5rem; }
+.feedback li { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.3rem; }
+.note { background: #faeeda; border-right: 3px solid #ef9f27; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #633806; line-height: 1.7; margin-bottom: 1rem; }
+.step-row { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 0.5px solid #f1efe8; }
+.step-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-circle { width: 32px; height: 32px; border-radius: 50%; background: #185fa5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+.step-label { font-size: 0.88rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.3rem; }
+.result-box { display: none; background: #f5f4f0; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.result-box h3 { font-size: 0.95rem; font-weight: 500; margin-bottom: 1rem; color: #1a1a1a; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr)); gap: 0.75rem; }
+.metric { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.75rem; text-align: center; }
+.metric-val { font-size: 1.6rem; font-weight: 500; color: #185fa5; }
+.metric-lbl { font-size: 0.75rem; color: #5f5e5a; margin-top: 2px; }
+.verdict { border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1rem; font-size: 0.88rem; line-height: 1.7; }
+.verdict-good { background: #e1f5ee; color: #0f6e56; }
+.verdict-bad { background: #faece7; color: #712b13; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">تمرين عملي — تمرين 14</span></nav>
+<div class="hero"><div class="hero-inner">
+  <span class="badge">تمرين عملي — تمرين 14</span>
+  <h1>تحليل الاحتياجات التدريبية</h1>
+</div></div>
+<div class="content">
+
+<div class="note">🎯 هدف التمرين: تحديد الاحتياج التدريبي بشكل علمي منظّم عبر 6 خطوات</div>
+<div class="card">
+  <h2>📋 الخطوات الست</h2>
+  <div class="step-row">
+    <div class="step-circle">1</div>
+    <div style="flex:1">
+      <div class="step-label">اختر وظيفة في مؤسستك</div>
+      <input type="text" id="s1" placeholder="مثال: محاسب، مشرف خدمة عملاء، مختص موارد بشرية...">
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-circle">2</div>
+    <div style="flex:1">
+      <div class="step-label">الأداء الحالي بمؤشر قابل للقياس</div>
+      <input type="text" id="s2" placeholder="مثال: معدل رضا المستفيدين الحالي 65%">
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-circle">3</div>
+    <div style="flex:1">
+      <div class="step-label">الأداء المطلوب بمؤشر مماثل</div>
+      <input type="text" id="s3" placeholder="مثال: المستهدف رفع رضا المستفيدين إلى 85%">
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-circle">4</div>
+    <div style="flex:1">
+      <div class="step-label">احسب الفجوة</div>
+      <input type="text" id="s4" placeholder="مثال: الفجوة = 20 نقطة مئوية">
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-circle">5</div>
+    <div style="flex:1">
+      <div class="step-label">قرّر: هل التدريب هو الحل الوحيد أم هناك أسباب أخرى؟</div>
+      <textarea id="s5" placeholder="مثال: التدريب حل جزئي. السبب الرئيسي قد يكون ضعف في أنظمة العمل أو عدم وضوح الصلاحيات..."></textarea>
+    </div>
+  </div>
+  <div class="step-row">
+    <div class="step-circle">6</div>
+    <div style="flex:1">
+      <div class="step-label">اكتب الاحتياج التدريبي في جملة واحدة</div>
+      <textarea id="s6" style="min-height:60px" placeholder="مثال: يحتاج موظفو خدمة المستفيدين إلى تدريب على مهارات الاتصال الفعّال لرفع رضا المستفيدين من 65% إلى 85% خلال 6 أشهر."></textarea>
+    </div>
+  </div>
+  <button class="btn" onclick="if(check('s1')&&check('s6'))showFeedback('feedback')">مراجعة التحليل</button>
+</div>
+<div class="feedback" id="feedback">
+  <h3>✅ معايير التحليل الجيد</h3>
+  <ul>
+    <li><strong>الوظيفة</strong> محددة وليست عامة</li>
+    <li><strong>الأداء الحالي والمطلوب</strong> قابلان للقياس — أرقام وليس أوصاف</li>
+    <li><strong>الفجوة</strong> محسوبة بوضوح</li>
+    <li><strong>سبب الفجوة</strong> مُشخَّص بدقة قبل وصف الحل — لأن التدريب لا يحل كل المشاكل</li>
+    <li><strong>الاحتياج التدريبي</strong> يتضمن: من؟ ماذا يتعلم؟ لتحقيق ماذا؟ في كم من الوقت؟</li>
+  </ul>
+  <p style="margin-top:0.75rem"><strong>تذكّر:</strong> 40% من فجوات الأداء سببها نظامي (إجراءات، أدوات، بيئة) وليس تدريبياً.</p>
+</div>
+
+</div>
+<script>
+function showFeedback(id) {
+  var el = document.getElementById(id || 'feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+function check(id) {
+  var el = document.getElementById(id);
+  if(!el || !el.value.trim()) { alert('الرجاء كتابة إجابتك أولاً'); return false; }
+  return true;
+}
+
+</script>
+</body>
+</html>

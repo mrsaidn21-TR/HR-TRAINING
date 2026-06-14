@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إعداد موازنة الموارد البشرية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #639922; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 720px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.content { max-width: 720px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.card h2 { font-size: 0.95rem; font-weight: 500; color: #639922; margin-bottom: 0.75rem; }
+.card h3 { font-size: 0.9rem; font-weight: 500; color: #1a1a1a; margin-bottom: 0.75rem; }
+.data-row { display: flex; gap: 1rem; align-items: center; background: #f5f4f0; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 0.5rem; font-size: 0.87rem; }
+.data-num { font-weight: 500; color: #639922; min-width: 20px; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 1rem; }
+.q-num { background: #eaf3de; color: #27500a; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+input[type=number] { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.55rem 0.75rem; font-family: inherit; font-size: 0.88rem; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+input:focus { outline: none; border-color: #639922; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 80px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #639922; }
+.btn { background: #639922; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; display: inline-block; }
+.btn:hover { opacity: 0.85; }
+.calc-btn { background: #639922; color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.5rem; font-size: 0.88rem; cursor: pointer; font-family: inherit; margin-top: 0.75rem; }
+.result-box { display: none; background: #f5f4f0; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.result-box h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 1rem; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 0.75rem; margin-bottom: 1rem; }
+.metric { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.75rem; text-align: center; }
+.metric-val { font-size: 1.3rem; font-weight: 500; color: #639922; }
+.metric-lbl { font-size: 0.73rem; color: #5f5e5a; margin-top: 3px; }
+.verdict { border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.7; font-weight: 500; }
+.verdict-good { background: #eaf3de; color: #27500a; }
+.verdict-warn { background: #faeeda; color: #633806; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.5rem; }
+.feedback ul { padding-right: 1.5rem; }
+.feedback li { font-size: 0.87rem; color: #0f6e56; line-height: 1.9; margin-bottom: 0.3rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">← الرئيسية</a><span>/</span><span style="color:#b4b2a9">تمرين حسابي — تمرين 19</span></nav>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">تمرين حسابي — تمرين 19</span>
+    <h1>إعداد موازنة الموارد البشرية</h1>
+  </div>
+</div>
+<div class="content">
+
+  <div class="card">
+    <h2>📋 بيانات الشركة</h2>
+    <div class="data-row"><span class="data-num">•</span><span>عدد الموظفين الحاليين: <strong>120 موظفاً</strong></span></div>
+    <div class="data-row"><span class="data-num">•</span><span>متوسط الراتب الشهري: <strong>8,000 ريال</strong></span></div>
+    <div class="data-row"><span class="data-num">•</span><span>المزايا: <strong>25% من الرواتب</strong></span></div>
+    <div class="data-row"><span class="data-num">•</span><span>إيرادات الشركة: <strong>20,000,000 ريال</strong></span></div>
+    <div class="data-row"><span class="data-num">•</span><span>الزيادة المخططة: <strong>10% على الرواتب + 15 موظفاً جديداً</strong></span></div>
+  </div>
+
+  <div class="card">
+    <h3>السؤال 1: الموازنة الأساسية</h3>
+    <div class="q-label" style="margin-top:0"><span class="q-num">1</span>إجمالي تكلفة الرواتب السنوية (120 موظف)</div>
+    <input type="number" id="ans1" placeholder="أدخل إجابتك بالريال">
+    <div class="q-label"><span class="q-num">2</span>إجمالي تكلفة المزايا السنوية (25%)</div>
+    <input type="number" id="ans2" placeholder="أدخل إجابتك بالريال">
+    <div class="q-label"><span class="q-num">3</span>إجمالي تكلفة الرواتب + المزايا السنوية</div>
+    <input type="number" id="ans3" placeholder="أدخل الإجمالي بالريال">
+    <button class="calc-btn" onclick="calcPart1()">تحقق من الإجابة</button>
+    <div class="result-box" id="res1">
+      <h3>الإجابة الصحيحة</h3>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val">11,520,000</div><div class="metric-lbl">تكلفة الرواتب السنوية</div></div>
+        <div class="metric"><div class="metric-val">2,880,000</div><div class="metric-lbl">تكلفة المزايا السنوية</div></div>
+        <div class="metric"><div class="metric-val">14,400,000</div><div class="metric-lbl">الإجمالي السنوي</div></div>
+      </div>
+      <div style="font-size:0.83rem;color:#5f5e5a;line-height:1.8">
+        120 × 8,000 × 12 = 11,520,000 ريال رواتب<br>
+        11,520,000 × 25% = 2,880,000 ريال مزايا<br>
+        الإجمالي = 14,400,000 ريال
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>السؤال 2: الموازنة المعدّلة (بعد التوسع)</h3>
+    <div class="q-label" style="margin-top:0"><span class="q-num">4</span>تكلفة رواتب الموظفين الحاليين بعد زيادة 10%</div>
+    <input type="number" id="ans4" placeholder="120 موظف بعد الزيادة...">
+    <div class="q-label"><span class="q-num">5</span>تكلفة رواتب الموظفين الجدد (15 موظف) لكامل السنة</div>
+    <input type="number" id="ans5" placeholder="15 × 8,000 × 12...">
+    <div class="q-label"><span class="q-num">6</span>إجمالي الموازنة المعدّلة (رواتب + مزايا للجميع)</div>
+    <input type="number" id="ans6" placeholder="احسب الإجمالي الجديد...">
+    <button class="calc-btn" onclick="calcPart2()">تحقق من الإجابة</button>
+    <div class="result-box" id="res2">
+      <h3>الإجابة الصحيحة</h3>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val">12,672,000</div><div class="metric-lbl">رواتب القدامى بعد الزيادة</div></div>
+        <div class="metric"><div class="metric-val">1,440,000</div><div class="metric-lbl">رواتب الموظفين الجدد</div></div>
+        <div class="metric"><div class="metric-val">17,640,000</div><div class="metric-lbl">الإجمالي المعدّل (شامل مزايا)</div></div>
+      </div>
+      <div style="font-size:0.83rem;color:#5f5e5a;line-height:1.8">
+        120 × 8,800 × 12 = 12,672,000 ريال (بعد زيادة 10%)<br>
+        15 × 8,000 × 12 = 1,440,000 ريال (موظفون جدد)<br>
+        إجمالي الرواتب = 14,112,000 ريال<br>
+        المزايا 25% = 3,528,000 ريال<br>
+        الإجمالي = 17,640,000 ريال
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>السؤال 3: نسبة تكلفة HR إلى الإيرادات</h3>
+    <div class="q-label" style="margin-top:0"><span class="q-num">7</span>احسب نسبة تكلفة الموارد البشرية إلى إيرادات 20 مليون ريال</div>
+    <input type="number" id="ans7" placeholder="أدخل النسبة %" step="0.1">
+    <button class="calc-btn" onclick="calcPart3()">تحقق + قيّم الوضع</button>
+    <div class="result-box" id="res3">
+      <h3>التحليل</h3>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val" id="hrPct">-</div><div class="metric-lbl">نسبة HR / الإيرادات</div></div>
+        <div class="metric"><div class="metric-val">15-25%</div><div class="metric-lbl">المعيار الصناعي</div></div>
+      </div>
+      <div id="verdictPart3" class="verdict"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>السؤال 4 والسؤال 5: التحليل والتوصيات</h3>
+    <div class="q-label" style="margin-top:0"><span class="q-num">8</span>قارن نسبتك بالمعيار الصناعي (15-25%) وقيّم الوضع</div>
+    <textarea id="q8" placeholder="هل الشركة ضمن النطاق الصحي؟ ما الذي تعنيه النسبة؟"></textarea>
+    <div class="q-label"><span class="q-num">9</span>اقترح 3 إجراءات لتحسين كفاءة الإنفاق على الموارد البشرية</div>
+    <textarea id="q9" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+    <button class="btn" onclick="if(document.getElementById('q8').value.trim()&&document.getElementById('q9').value.trim())showFeedback('feedback');else alert('الرجاء الإجابة على السؤالين')">إنهاء التمرين وإظهار التحليل</button>
+  </div>
+
+  <div class="feedback" id="feedback">
+    <h3>✅ التحليل النموذجي</h3>
+    <p><strong>نسبة HR = 88.2%</strong> من الإيرادات — هذا أعلى بكثير من المعيار (15-25%). الشركة تُنفق جزءاً كبيراً جداً من إيراداتها على الموارد البشرية.</p>
+    <p><strong>ملاحظة مهمة:</strong> النسبة المرتفعة قد تعني صناعة كثيفة العمالة (خدمات، تعليم)، لكنها تستدعي مراجعة دقيقة.</p>
+    <p><strong>3 إجراءات للتحسين:</strong></p>
+    <ul>
+      <li>مراجعة هيكل المزايا وربطها بالأداء لا بالحضور</li>
+      <li>تحليل الإنتاجية لكل موظف (إيراد لكل موظف) لتحديد الوظائف الأقل كفاءة</li>
+      <li>أتمتة المهام المتكررة لخفض الاعتماد على العمالة اليدوية</li>
+    </ul>
+    <p><strong>معادلة مفيدة:</strong> إيراد لكل موظف = 20,000,000 ÷ 135 موظف = 148,148 ريال/موظف سنوياً. قارن بالمعيار الصناعي.</p>
+  </div>
+
+</div>
+<script>
+function calcPart1() {
+  document.getElementById('res1').style.display='block';
+  document.getElementById('res1').scrollIntoView({behavior:'smooth'});
+}
+function calcPart2() {
+  document.getElementById('res2').style.display='block';
+  document.getElementById('res2').scrollIntoView({behavior:'smooth'});
+}
+function calcPart3() {
+  var hrTotal = 17640000;
+  var revenue = 20000000;
+  var pct = ((hrTotal/revenue)*100).toFixed(1);
+  document.getElementById('hrPct').textContent = pct+'%';
+  var v = document.getElementById('verdictPart3');
+  var num = parseFloat(pct);
+  if(num<=25){ v.className='verdict verdict-good'; v.textContent='النسبة ضمن المعيار الصناعي (15-25%) — الوضع صحي.'; }
+  else if(num<=35){ v.className='verdict verdict-warn'; v.textContent='النسبة أعلى من المعيار — يلزم مراجعة كفاءة الإنفاق.'; }
+  else { v.className='verdict verdict-warn'; v.style.background='#faece7'; v.style.color='#712b13'; v.textContent='النسبة مرتفعة جداً (' + pct + '%) — تجاوز المعيار بشكل كبير. مراجعة عاجلة مطلوبة.'; }
+  document.getElementById('res3').style.display='block';
+  document.getElementById('res3').scrollIntoView({behavior:'smooth'});
+}
+function showFeedback(id) {
+  var el=document.getElementById(id);
+  if(el){el.style.display='block';el.scrollIntoView({behavior:'smooth'});}
+}
+</script>
+</body>
+</html>

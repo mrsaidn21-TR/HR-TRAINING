@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تمارين إدارة الموارد البشرية</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+  header { background: #2c2c2a; color: #fff; padding: 2rem; text-align: center; }
+  header h1 { font-size: 1.8rem; font-weight: 500; margin-bottom: 0.5rem; }
+  header p { color: #b4b2a9; font-size: 0.95rem; }
+  .stats { display: flex; gap: 1rem; justify-content: center; margin: 1.5rem 2rem; flex-wrap: wrap; }
+  .stat { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1rem 1.5rem; text-align: center; min-width: 130px; }
+  .stat-num { font-size: 2rem; font-weight: 500; color: #534ab7; }
+  .stat-label { font-size: 0.85rem; color: #5f5e5a; margin-top: 4px; }
+  .filters { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; padding: 0 2rem 1rem; }
+  .filter-btn { padding: 6px 16px; border: 0.5px solid #d3d1c7; border-radius: 20px; background: #fff; cursor: pointer; font-size: 0.85rem; color: #444; transition: all 0.15s; }
+  .filter-btn.active, .filter-btn:hover { background: #534ab7; color: #fff; border-color: #534ab7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; padding: 0 2rem 3rem; }
+  .card { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.25rem; cursor: pointer; transition: all 0.15s; text-decoration: none; color: inherit; display: block; }
+  .card:hover { border-color: #534ab7; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(83,74,183,0.1); }
+  .card-header { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .card-num { background: #eeedfe; color: #3c3489; border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 0.9rem; flex-shrink: 0; }
+  .card-type { font-size: 0.75rem; color: #7f77dd; background: #eeedfe; padding: 3px 10px; border-radius: 20px; margin-bottom: 0.5rem; display: inline-block; }
+  .card h3 { font-size: 0.95rem; font-weight: 500; line-height: 1.5; color: #1a1a1a; }
+  .card p { font-size: 0.82rem; color: #5f5e5a; margin-top: 0.5rem; line-height: 1.6; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.75rem; border-top: 0.5px solid #f1efe8; }
+  .tag { font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; }
+  .tag-brainstorm { background: #e1f5ee; color: #085041; }
+  .tag-practical { background: #e6f1fb; color: #0c447c; }
+  .tag-external { background: #faeeda; color: #633806; }
+  .tag-calc { background: #eaf3de; color: #27500a; }
+  .arrow { color: #7f77dd; font-size: 1.2rem; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 تمارين إدارة الموارد البشرية والتخطيط الوظيفي</h1>
+  <p>د. سائد نعيم — جميع التمارين التفاعلية للمادة</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">19</div><div class="stat-label">تمرين وسؤال</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">أسئلة عصف ذهني</div></div>
+  <div class="stat"><div class="stat-num">13</div><div class="stat-label">تمارين عملية</div></div>
+  <div class="stat"><div class="stat-num">1</div><div class="stat-label">تمرين خارجي</div></div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" onclick="filter('all', this)">الكل</button>
+  <button class="filter-btn" onclick="filter('brainstorm', this)">عصف ذهني</button>
+  <button class="filter-btn" onclick="filter('practical', this)">تمارين عملية</button>
+  <button class="filter-btn" onclick="filter('calc', this)">تمارين حسابية</button>
+  <button class="filter-btn" onclick="filter('external', this)">خارجي</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <a href="ex01.html" class="card" data-type="brainstorm">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <div>
+        <span class="card-type">عصف ذهني</span>
+        <h3>نقاط القوة والضعف الشخصية</h3>
+      </div>
+    </div>
+    <p>اكتب 3 نقاط قوة و3 نقاط ضعف في شخصيتك</p>
+    <div class="card-footer"><span class="tag tag-brainstorm">تحليل ذاتي</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex02.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">2</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>التحليل البيئي للمؤسسة الخدمية</h3>
+      </div>
+    </div>
+    <p>تحليل نقاط القوة والضعف والفرص والتهديدات لمؤسسة خدمية</p>
+    <div class="card-footer"><span class="tag tag-practical">SWOT تحليل</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex03.html" class="card" data-type="brainstorm">
+    <div class="card-header">
+      <div class="card-num">3</div>
+      <div>
+        <span class="card-type">عصف ذهني</span>
+        <h3>تحليل العرض والطلب — البطالة الداخلية</h3>
+      </div>
+    </div>
+    <p>هل تعاني مؤسسة من بطالة داخلية ونقص كفاءات في آن واحد؟</p>
+    <div class="card-footer"><span class="tag tag-brainstorm">موارد بشرية</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex04.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">4</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>تحليل الفجوة — شركة التقنية</h3>
+      </div>
+    </div>
+    <p>تحليل فجوة الموارد البشرية في شركة تقنية تُطلق تطبيقاً جديداً</p>
+    <div class="card-footer"><span class="tag tag-practical">تحليل الفجوة</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex05.html" class="card" data-type="external">
+    <div class="card-header">
+      <div class="card-num">5</div>
+      <div>
+        <span class="card-type">تمرين خارجي فردي</span>
+        <h3>تحليل الطلب والعرض — فردي</h3>
+      </div>
+    </div>
+    <p>تمرين يُنجز خارج القاعة بشكل فردي لتحليل العرض والطلب</p>
+    <div class="card-footer"><span class="tag tag-external">خارجي</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex06.html" class="card" data-type="brainstorm">
+    <div class="card-header">
+      <div class="card-num">6</div>
+      <div>
+        <span class="card-type">عصف ذهني</span>
+        <h3>رأس المال البشري كأصل استراتيجي</h3>
+      </div>
+    </div>
+    <p>هل يُعدّ رأس المال البشري أصلاً استراتيجياً؟ ولماذا؟</p>
+    <div class="card-footer"><span class="tag tag-brainstorm">استراتيجية</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex07.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">7</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>تحليل الوظيفة المختارة</h3>
+      </div>
+    </div>
+    <p>تحليل شامل لوظيفة موظف خدمة مستفيدين: المهام والمسؤوليات والمهارات</p>
+    <div class="card-footer"><span class="tag tag-practical">تحليل وظيفي</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex08.html" class="card" data-type="brainstorm">
+    <div class="card-header">
+      <div class="card-num">8</div>
+      <div>
+        <span class="card-type">سؤال تحليلي</span>
+        <h3>ليس كل ما يُقاس مؤشر أداء</h3>
+      </div>
+    </div>
+    <p>وضّح رأيك كإداري في هذه العبارة المحورية</p>
+    <div class="card-footer"><span class="tag tag-brainstorm">KPIs</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex09.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">9</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>مؤشرات الأداء — رضا المستفيدين</h3>
+      </div>
+    </div>
+    <p>تصميم مؤشرات أداء لرفع رضا المستفيدين في جهة حكومية</p>
+    <div class="card-footer"><span class="tag tag-practical">مؤشرات أداء</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex10.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">10</div>
+      <div>
+        <span class="card-type">دراسة حالة</span>
+        <h3>فشل نظام تقييم الأداء</h3>
+      </div>
+    </div>
+    <p>تحليل أسباب فشل نظام تقييم الأداء في جهة حكومية واقتراح الحلول</p>
+    <div class="card-footer"><span class="tag tag-practical">دراسة حالة</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex11.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">11</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>إدارة الأداء المستمر</h3>
+      </div>
+    </div>
+    <p>تشخيص مشكلة أداء موظف وتحديد نوعها والحل المناسب</p>
+    <div class="card-footer"><span class="tag tag-practical">إدارة أداء</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex12.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">12</div>
+      <div>
+        <span class="card-type">تمرين تدريبي</span>
+        <h3>تصميم مسار وظيفي</h3>
+      </div>
+    </div>
+    <p>تصميم مسار وظيفي من 4 مراحل لموظف خدمة مستفيدين في مؤسسة حكومية</p>
+    <div class="card-footer"><span class="tag tag-practical">مسار وظيفي</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex13.html" class="card" data-type="brainstorm">
+    <div class="card-header">
+      <div class="card-num">13</div>
+      <div>
+        <span class="card-type">عصف ذهني</span>
+        <h3>ربط التخطيط الوظيفي بالتدريب</h3>
+      </div>
+    </div>
+    <p>76% من الموظفين يبقون أطول في المؤسسات التي تستثمر في تطويرهم</p>
+    <div class="card-footer"><span class="tag tag-brainstorm">تطوير</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex14.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">14</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>تحليل الاحتياجات التدريبية</h3>
+      </div>
+    </div>
+    <p>6 خطوات لتحليل الفجوة التدريبية وتحديد الاحتياج في جملة واحدة</p>
+    <div class="card-footer"><span class="tag tag-practical">احتياجات تدريبية</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex15.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">15</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>تصميم برنامج تدريبي بنموذج ADDIE</h3>
+      </div>
+    </div>
+    <p>تصميم برنامج تطوير موظف وفق الإطار الذهبي ADDIE بخمس خطوات</p>
+    <div class="card-footer"><span class="tag tag-practical">ADDIE</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex16.html" class="card" data-type="calc">
+    <div class="card-header">
+      <div class="card-num">16</div>
+      <div>
+        <span class="card-type">تمرين حسابي</span>
+        <h3>حساب عائد الاستثمار التدريبي ROI</h3>
+      </div>
+    </div>
+    <p>احسب ROI برنامج تدريبي: تكلفة 30,000 ريال — تخفيض أخطاء الإنتاج</p>
+    <div class="card-footer"><span class="tag tag-calc">ROI حساب</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex17.html" class="card" data-type="practical">
+    <div class="card-header">
+      <div class="card-num">17</div>
+      <div>
+        <span class="card-type">تمرين عملي</span>
+        <h3>تقييم جاهزية المؤسسة لنظام LMS</h3>
+      </div>
+    </div>
+    <p>6 أسئلة لتقييم جاهزية مؤسستك لتبني نظام إدارة التعلم الإلكتروني</p>
+    <div class="card-footer"><span class="tag tag-practical">LMS</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex18.html" class="card" data-type="brainstorm">
+    <div class="card-header">
+      <div class="card-num">18</div>
+      <div>
+        <span class="card-type">عصف ذهني</span>
+        <h3>موازنة الموارد البشرية — مضاعفة الموظفين</h3>
+      </div>
+    </div>
+    <p>تخيّل أنك مدير موارد بشرية تعتزم مضاعفة موظفيك خلال عامين</p>
+    <div class="card-footer"><span class="tag tag-brainstorm">موازنة</span><span class="arrow">←</span></div>
+  </a>
+
+  <a href="ex19.html" class="card" data-type="calc">
+    <div class="card-header">
+      <div class="card-num">19</div>
+      <div>
+        <span class="card-type">تمرين حسابي</span>
+        <h3>إعداد موازنة الموارد البشرية</h3>
+      </div>
+    </div>
+    <p>احسب تكاليف الرواتب والمزايا وقارن بالمعيار الصناعي لشركة 120 موظفاً</p>
+    <div class="card-footer"><span class="tag tag-calc">موازنة مالية</span><span class="arrow">←</span></div>
+  </a>
+
+</div>
+
+<script>
+function filter(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (type === 'all' || card.dataset.type === type) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>

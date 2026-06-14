@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رأس المال البشري كأصل استراتيجي</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #534ab7; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 700px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.7; }
+.content { max-width: 700px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.scenario { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.scenario h2 { font-size: 0.95rem; font-weight: 500; color: #534ab7; margin-bottom: 0.75rem; }
+.section { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.section h2 { font-size: 0.95rem; font-weight: 500; color: #1a1a1a; margin-bottom: 1rem; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 90px; background: #fff; color: #1a1a1a; margin-top: 0.3rem; }
+textarea:focus { outline: none; border-color: #7f77dd; }
+.btn { background: #534ab7; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; margin-top: 1rem; }
+.btn:hover { opacity: 0.85; }
+.opt-btn { border: 0.5px solid #d3d1c7; background: #fff; border-radius: 8px; padding: 0.5rem 1rem; cursor: pointer; font-family: inherit; font-size: 0.85rem; }
+.opt-btn.selected { background: #534ab7; color: #fff; border-color: #534ab7; }
+.rate-btn { border: 0.5px solid #d3d1c7; background: #fff; border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; font-family: inherit; font-size: 0.82rem; }
+.rate-btn.selected { background: #534ab7; color: #fff; border-color: #534ab7; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.8; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">← الرئيسية</a>
+  <span>/</span>
+  <span style="color:#b4b2a9">عصف ذهني — تمرين 6</span>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">عصف ذهني — تمرين 6</span>
+    <h1>رأس المال البشري كأصل استراتيجي</h1>
+    <p>هل يُعدّ رأس المال البشري أصلاً استراتيجياً للمؤسسة؟</p>
+  </div>
+</div>
+
+<div class="content">
+  <div class="scenario">
+    <h2>💭 السؤال</h2>
+    <p style="font-size:0.95rem;line-height:1.8">"هل يُعدّ رأس المال البشري أصلاً استراتيجياً؟ ولماذا؟"</p>
+  </div>
+  <div class="section">
+    <h2>موقفك الأولي</h2>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.5rem">على مقياس من 1 إلى 5، كم تعتقد أن رأس المال البشري هو الأصل الأهم؟</label>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <button onclick="rate(this,1)" class="rate-btn">1 — غير مهم</button>
+        <button onclick="rate(this,2)" class="rate-btn">2</button>
+        <button onclick="rate(this,3)" class="rate-btn">3 — مهم نسبياً</button>
+        <button onclick="rate(this,4)" class="rate-btn">4</button>
+        <button onclick="rate(this,5)" class="rate-btn">5 — الأهم</button>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem">ما أقوى حجة تدعم رأيك؟</label>
+      <textarea id="q1" placeholder="اكتب حجتك هنا..."></textarea>
+    </div>
+    <div style="margin-bottom:1rem">
+      <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem">ما أقوى حجة مضادة تتوقعها من خصمك في النقاش؟</label>
+      <textarea id="q2" placeholder="اكتب الحجة المضادة..."></textarea>
+    </div>
+    <div>
+      <label style="font-size:0.85rem;font-weight:500;display:block;margin-bottom:0.4rem">"ما الذي يُفشل المؤسسات أكثر: نقص الكفاءات أم ضعف الإدارة أم سوء القيادة؟" — ما رأيك؟</label>
+      <textarea id="q3" placeholder="قدّم رأيك مع تبرير..."></textarea>
+    </div>
+    <button class="btn" onclick="showFeedback()">إظهار رأي الخبراء</button>
+  </div>
+  <div class="feedback" id="feedback">
+    <h3>✅ رأي الخبراء في إدارة الأعمال</h3>
+    <p><strong>نعم — رأس المال البشري أصل استراتيجي</strong>، لكن بشروط: يجب أن يكون نادراً ويصعب تقليده.</p>
+    <p>وفق نظرية الموارد (Resource-Based View): الموارد تُشكّل ميزة تنافسية عندما تكون نادرة، قيّمة، يصعب تقليدها، ولا يمكن الاستعاضة عنها.</p>
+    <p><strong>سبب الفشل الأول:</strong> أغلب الدراسات تشير إلى أن "سوء القيادة" هو العامل الأول في فشل المؤسسات — لأن القيادة تُؤثر على كل شيء آخر.</p>
+    <p>لكن الحقيقة: الثلاثة مترابطة — القيادة الضعيفة لا تطور الكفاءات، والإدارة السيئة تُضيّع الكفاءات الموجودة.</p>
+  </div>
+</div>
+
+<script>
+function selectOpt(el, val) {
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  const ex = document.getElementById('optExplain');
+  if(ex) {
+    ex.style.display='block';
+    if(val==='نعم') ex.textContent='اختيار جيد! هذا الوضع شائع في المؤسسات التي تمر بتحولات سريعة. اشرح كيف يحدث ذلك...';
+    else if(val==='لا') ex.textContent='فكّر مرة أخرى — الأعداد والكفاءات مفهومان مختلفان. مؤسسة بـ 200 موظف قد تفتقر لمبرمج واحد.';
+    else ex.textContent='دقيق! يعتمد على طبيعة المؤسسة ومرحلة تطورها. اشرح السياق الذي تقصده...';
+  }
+}
+function rate(el, n) {
+  document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function showFeedback() {
+  const el = document.getElementById('feedback');
+  if(el) { el.style.display='block'; el.scrollIntoView({behavior:'smooth'}); }
+}
+</script>
+</body>
+</html>

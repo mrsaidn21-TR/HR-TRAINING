@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحليل البيئي للمؤسسة الخدمية</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #f5f4f0; color: #1a1a1a; direction: rtl; }
+nav { background: #2c2c2a; display: flex; align-items: center; padding: 0.75rem 1.5rem; gap: 1rem; }
+nav a { color: #b4b2a9; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { color: #fff; }
+nav span { color: #555; }
+.hero { background: #185fa5; color: #fff; padding: 2rem; }
+.hero-inner { max-width: 700px; margin: 0 auto; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); font-size: 0.78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 0.75rem; }
+.hero h1 { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.7; }
+.content { max-width: 700px; margin: 1.5rem auto; padding: 0 1.25rem 4rem; }
+.scenario { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.scenario h2 { font-size: 0.95rem; font-weight: 500; color: #185fa5; margin-bottom: 0.75rem; }
+.scenario ul { padding-right: 1.5rem; }
+.scenario li { font-size: 0.9rem; line-height: 1.9; color: #2c2c2a; }
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.swot-box { border-radius: 12px; padding: 1rem; border: 0.5px solid; }
+.s-box { background: #eaf3de; border-color: #c0dd97; }
+.w-box { background: #faece7; border-color: #f5c4b3; }
+.o-box { background: #e6f1fb; border-color: #b5d4f4; }
+.t-box { background: #fbeaf0; border-color: #f4c0d1; }
+.swot-box h3 { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.6rem; }
+.s-box h3 { color: #27500a; }
+.w-box h3 { color: #712b13; }
+.o-box h3 { color: #0c447c; }
+.t-box h3 { color: #72243e; }
+textarea { width: 100%; border: 0.5px solid #d3d1c7; border-radius: 8px; padding: 0.6rem 0.75rem; font-family: inherit; font-size: 0.87rem; resize: vertical; min-height: 90px; background: #fff; color: #1a1a1a; }
+textarea:focus { outline: none; border-color: #378add; }
+.q-section { background: #fff; border: 0.5px solid #d3d1c7; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.q-section h2 { font-size: 0.95rem; font-weight: 500; margin-bottom: 1rem; color: #1a1a1a; }
+.q-item { margin-bottom: 1.2rem; }
+.q-label { font-size: 0.87rem; font-weight: 500; color: #2c2c2a; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+.q-num { background: #e6f1fb; color: #0c447c; width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.btn { background: #185fa5; color: #fff; border: none; border-radius: 8px; padding: 0.7rem 2rem; font-size: 0.9rem; cursor: pointer; font-family: inherit; transition: background 0.15s; margin-top: 0.5rem; }
+.btn:hover { background: #0c447c; }
+.feedback { display: none; background: #e1f5ee; border: 0.5px solid #9fe1cb; border-radius: 12px; padding: 1.25rem; margin-top: 1rem; }
+.feedback h3 { color: #085041; font-weight: 500; margin-bottom: 0.75rem; }
+.feedback p { font-size: 0.87rem; color: #0f6e56; line-height: 1.8; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html">← الرئيسية</a>
+  <span>/</span>
+  <span style="color:#b4b2a9">تمرين 2 — التحليل البيئي</span>
+</nav>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="badge">تمرين عملي — تمرين 2</span>
+    <h1>التحليل البيئي للمؤسسة الخدمية</h1>
+    <p>استخدم تحليل SWOT لتشخيص واقع مؤسسة خدمية وتحديد أولويات التحسين</p>
+  </div>
+</div>
+<div class="content">
+
+  <div class="scenario">
+    <h2>📋 السيناريو</h2>
+    <p style="font-size:0.9rem;line-height:1.8;margin-bottom:0.75rem">أنت عضو في فريق تخطيط داخل مؤسسة خدمية <strong>(مستشفى / جامعة / بلدية)</strong> تعاني من:</p>
+    <ul>
+      <li>ضغط متزايد على خدماتها</li>
+      <li>شكاوى من بطء الإجراءات</li>
+      <li>رغبة الإدارة في تحسين الأداء خلال 3 سنوات</li>
+    </ul>
+  </div>
+
+  <div style="background:#fff;border:0.5px solid #d3d1c7;border-radius:12px;padding:1.5rem;margin-bottom:1rem;">
+    <h2 style="font-size:0.95rem;font-weight:500;color:#1a1a1a;margin-bottom:0.75rem">اختر نوع المؤسسة</h2>
+    <select id="org" style="width:100%;border:0.5px solid #d3d1c7;border-radius:8px;padding:0.6rem 0.75rem;font-family:inherit;font-size:0.9rem;" onchange="updateHints()">
+      <option value="">اختر...</option>
+      <option value="hospital">مستشفى</option>
+      <option value="university">جامعة</option>
+      <option value="municipality">بلدية</option>
+    </select>
+    <div id="hints" style="display:none;margin-top:1rem;font-size:0.83rem;color:#5f5e5a;line-height:1.8;background:#f5f4f0;padding:0.75rem;border-radius:8px;"></div>
+  </div>
+
+  <div style="background:#fff;border:0.5px solid #d3d1c7;border-radius:12px;padding:1.5rem;margin-bottom:1rem;">
+    <h2 style="font-size:0.95rem;font-weight:500;color:#1a1a1a;margin-bottom:1rem">أكمل مصفوفة SWOT</h2>
+    <div class="swot-grid">
+      <div class="swot-box s-box">
+        <h3>💪 نقاط القوة (Strengths)</h3>
+        <textarea id="strengths" placeholder="ما الذي تتميز به مؤسستك؟&#10;مثال: كوادر بشرية متخصصة..."></textarea>
+      </div>
+      <div class="swot-box w-box">
+        <h3>⚠️ نقاط الضعف (Weaknesses)</h3>
+        <textarea id="weaknesses" placeholder="ما الإشكاليات الداخلية؟&#10;مثال: بطء الإجراءات الإدارية..."></textarea>
+      </div>
+      <div class="swot-box o-box">
+        <h3>🌟 الفرص (Opportunities)</h3>
+        <textarea id="opportunities" placeholder="ما الفرص الخارجية المتاحة؟&#10;مثال: التحول الرقمي الحكومي..."></textarea>
+      </div>
+      <div class="swot-box t-box">
+        <h3>⛔ التهديدات (Threats)</h3>
+        <textarea id="threats" placeholder="ما المخاطر الخارجية؟&#10;مثال: ارتفاع توقعات المستفيدين..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-section">
+    <h2>أجب على الأسئلة التحليلية</h2>
+    <div class="q-item">
+      <div class="q-label"><span class="q-num">1</span> أي نقطة ضعف تؤثر أكثر على الأداء الحالي؟ ولماذا؟</div>
+      <textarea id="q1" placeholder="اكتب تحليلك هنا..."></textarea>
+    </div>
+    <div class="q-item">
+      <div class="q-label"><span class="q-num">2</span> أي فرصة يمكن استغلالها بسرعة لتحقيق نتائج ملموسة؟</div>
+      <textarea id="q2" placeholder="اكتب تحليلك هنا..."></textarea>
+    </div>
+    <div class="q-item">
+      <div class="q-label"><span class="q-num">3</span> ما أخطر تهديد إذا لم يتم التعامل معه مبكراً؟</div>
+      <textarea id="q3" placeholder="اكتب تحليلك هنا..."></textarea>
+    </div>
+    <button class="btn" onclick="showFeedback()">مراجعة الإجابات</button>
+  </div>
+
+  <div class="feedback" id="feedback">
+    <h3>✅ معايير الإجابة الجيدة</h3>
+    <p>• <strong>نقطة الضعف الأكثر تأثيراً</strong> عادةً هي الأكثر ارتباطاً بجوهر الخدمة المقدّمة — في المستشفى: تأخر التشخيص، في الجامعة: ضعف التواصل مع الطلاب، في البلدية: بطء إصدار التراخيص.</p>
+    <p>• <strong>الفرصة الأسرع تأثيراً</strong> تكون عادةً في التحول الرقمي أو إعادة هندسة الإجراءات — تُحقق نتائج خلال 6 أشهر.</p>
+    <p>• <strong>أخطر التهديدات</strong> ما يؤثر على الثقة العامة بالمؤسسة ويصعب استعادتها بعد فقدانها.</p>
+    <p>• تحليل SWOT الجيد يقترن دائماً بـ <strong>خطة عمل</strong> — القوة + الفرصة = استثمار. الضعف + التهديد = خطر عاجل.</p>
+  </div>
+</div>
+<script>
+const hints = {
+  hospital: 'المستشفى: قوى = طاقم طبي، تجهيزات. ضعف = ازدحام، إجراءات إدارية. فرص = رقمنة الملفات الطبية. تهديدات = جائحات، نقص كوادر.',
+  university: 'الجامعة: قوى = كوادر أكاديمية، مرافق. ضعف = بطء القبول والتسجيل. فرص = التعليم الهجين، شراكات الصناعة. تهديدات = منافسة الجامعات الأجنبية.',
+  municipality: 'البلدية: قوى = حضور جغرافي، تفويض رسمي. ضعف = تعقيد المعاملات. فرص = أنظمة الخدمات الحكومية الإلكترونية. تهديدات = توقعات مرتفعة من المواطنين.'
+};
+function updateHints() {
+  const v = document.getElementById('org').value;
+  const el = document.getElementById('hints');
+  if(v && hints[v]) { el.textContent = '💡 أمثلة مقترحة: ' + hints[v]; el.style.display='block'; }
+  else { el.style.display='none'; }
+}
+function showFeedback() {
+  const q1 = document.getElementById('q1').value.trim();
+  if(!q1) { alert('الرجاء الإجابة على السؤال الأول على الأقل'); return; }
+  document.getElementById('feedback').style.display='block';
+  document.getElementById('feedback').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
